@@ -50,7 +50,7 @@ yarn add @cloudprinter/cloudsignal
 
 ### Quick start
 Once you have completed the installation, you could write an app that uses the SDK, you will create your first NodeJs script that will create a CloudSignal event handler.
-Look at [CloudSignal Api Key](#cloudsignal_api_key) to learn how to get API key.
+Look at [CloudSignal Api Key](#cloudsignal_api_key) to learn how to get an API key.
 
 ```
 const CloudSignal = require('@cloudprinter/cloudsignal');
@@ -71,7 +71,7 @@ eventHandler.on('ItemCanceled', (signalData) => {
 
 ## General
 ### Your RESTful API endpoint
-Each client can have one RESTful API endpoint for use with CloudSignal Webhooks. You need a public URL where the app can begin receiving events. To register this url need to the Cloudprinter.com Dashboard.
+Each client can have one RESTful API endpoint for use with CloudSignal Webhooks. You need a public URL where the app can begin receiving events. To register this URL need to the Cloudprinter.com Dashboard.
 
 ### CloudSignal API Key
 Each account is associated with an API key, which is used as authentication in all API calls. Each webhook request includes a Webhook API key, which is different from the account API key. This Webhook API key should be validated on each request. It can be found in the Cloudprinter.com Dashboard.
@@ -88,7 +88,7 @@ eventHandler.on('error', (errorData) => {
 
 ### Handle signal events
 #### CloudprinterOrderValidated
-Order received and validated by Cloudprinter.
+Order received and validated by Cloudprinter.com.
 ```
 eventHandler.on('CloudprinterOrderValidated', (signalData) => {
     // handle
@@ -96,7 +96,7 @@ eventHandler.on('CloudprinterOrderValidated', (signalData) => {
 ```
 
 #### CloudprinterOrderCanceled
-Order canceled by Cloudprinter.
+Order canceled by Cloudprinter.com.
 ```
 eventHandler.on('CloudprinterOrderCanceled', (signalData) => {
     // handle
@@ -113,7 +113,7 @@ eventHandler.on('ItemValidated', (signalData) => {
 ```
 
 #### ItemProduce
-Production has started for item.
+Production has started for an item.
 ```
 eventHandler.on('ItemProduce', (signalData) => {
     // handle
@@ -147,7 +147,7 @@ eventHandler.on('ItemShipped', (signalData) => {
 ```
 
 #### ItemError
-Item has a problem or an error. This could be due to a print error or failed in the quality check etc.
+Item has a problem or an error. This could be due to a print error or failure in the quality check etc.
 ```
 eventHandler.on('ItemError', (signalData) => {
     // handle
@@ -155,7 +155,7 @@ eventHandler.on('ItemError', (signalData) => {
 ```
 
 #### ItemCanceled
-Confirmation that an item has been cancelled in production and in Cloudprinter. Cancel requests are normally based on a request by the client.
+Confirmation that an item has been canceled in production and in Cloudprinter.com. Cancel requests are normally based on a request by the client.
 ```
 eventHandler.on('ItemCanceled', (signalData) => {
     // handle
@@ -175,4 +175,4 @@ eventHandler.onAny(['ItemShipped', 'ItemCanceled'], (signalData) => {
 ## Getting help
 If you get stuck, we're here to help. The following are the best ways to get assistance working through your issue:
 - [Issue Tracker](https://github.com/cloudprintercom/cloudsignal-nodejs-sdk/issues) for questions, feature requests and bug reports
-- Email us in Cloudprinter developer support: support@cloudprinter.com
+- Email us in Cloudprinter.com developer support: support@cloudprinter.com
